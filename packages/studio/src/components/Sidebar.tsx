@@ -52,7 +52,8 @@ interface BookSummary {
 interface Nav {
   toDashboard: () => void;
   toChat: () => void;
-  toBook: (id: string) => void;
+  toBook: (id: string,sessionId?:string) => void;
+  toWorkChat: (workId:string,profileId:string,sessionId?:string)=>void;
   toBookCreate: () => void;
   toServices: () => void;
   toProjectSettings: () => void;
@@ -116,6 +117,51 @@ export function Sidebar({ nav, activePage, sse, t }: {
     setInput("");
     nav.toBook(bookId);
   };
+<<<<<<< HEAD
+=======
+
+  const sessionsByBook = useMemo(
+    () =>
+      Object.fromEntries(
+        books.map((book) => [
+          book.id,
+          (sessionIdsByBook[book.id] ?? [])
+            .map((sessionId) => sessions[sessionId])
+            .filter(Boolean),
+        ]),
+      ) as Record<string, Array<(typeof sessions)[string]>>,
+    [books, sessionIdsByBook, sessions],
+  );
+
+  const openSession = (bookId: string, sessionId: string) => {
+    setInput("");
+    activateSession(sessionId);
+    nav.toBook(bookId,sessionId);
+  };
+
+  const handleCreateSession = (bookId: string) => {
+    // 前端创建草稿会话：对话区立即变空，但 session 文件不落盘；
+    // 发第一条消息时 sendMessage 会调 POST /sessions 真正创建。
+    setExpandedBooks((prev) => new Set(prev).add(bookId));
+    setInput("");
+    createDraftSession(bookId, "book");
+    nav.toBook(bookId);
+  };
+
+  const openProjectChatSession = (sessionId: string) => {
+    setInput("");
+    activateSession(sessionId);
+    const session=sessions[sessionId];
+    if(session.sessionKind==="work"&&session.workId&&session.profileId){
+      nav.toWorkChat(session.workId,session.profileId,sessionId);
+      return;
+    }
+    setProjectChatSessionId(sessionId);
+    nav.toChat();
+    void loadSessionDetail(sessionId);
+  };
+
+>>>>>>> upstream/master
   const handleCreateProjectChatSession = (proposalAction?: ChatRequestedIntent) => {
     const sessionId = createDraftSession(
       null,

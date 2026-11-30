@@ -115,13 +115,19 @@ export function App() {
   const nav = {
     toDashboard: () => setRoute({ page: "dashboard" }),
     toChat: () => setRoute({ page: "chat" }),
-    toBook: (bookId: string) => setRoute({ page: "book", bookId }),
+    toBook: (bookId: string,sessionId?:string) => setRoute({ page: "book", bookId,sessionId }),
     toBookSettings: (bookId: string) => setRoute({ page: "book-settings", bookId }),
     toBookCreate: () => setRoute({ page: "book-create" }),
     toWork: (workId: string) => setRoute({ page: "work", workId }),
+<<<<<<< HEAD
     toWorkChat: (workId: string, profileId: string) => setRoute({ page: "work-chat", workId, profileId }),
     toChapter: (bookId: string, chapterNumber: number, select?: { start: number; end: number }) =>
       setRoute({ page: "chapter", bookId, chapterNumber, ...(select ? { select } : {}) }),
+=======
+    toWorkChat: (workId: string, profileId: string,sessionId?:string) => setRoute({ page: "work-chat", workId, profileId,sessionId }),
+    toChapter: (bookId: string, chapterNumber: number) =>
+      setRoute({ page: "chapter", bookId, chapterNumber }),
+>>>>>>> upstream/master
     toAnalytics: (bookId: string) => setRoute({ page: "analytics", bookId }),
     toBoards: (bookId: string) => setRoute({ page: "boards", bookId }),
     toPublish: (bookId: string) => setRoute({ page: "publish", bookId }),
@@ -282,6 +288,7 @@ export function App() {
               <ChatPage
                 activeWorkId={route.workId}
                 workProfileId={route.profileId}
+                requestedSessionId={route.sessionId}
                 mode="work"
                 nav={nav}
                 theme={theme}
@@ -313,7 +320,23 @@ export function App() {
             </div>
           )}
           {route.page === "book" && (
+<<<<<<< HEAD
             <BookWorkspace bookId={route.bookId} nav={nav} theme={theme} t={t} sse={sse} />
+=======
+            <div className="absolute inset-0 flex min-w-0">
+              <ChatPage
+                activeBookId={route.bookId}
+                requestedSessionId={route.sessionId}
+                mode="book"
+                nav={nav}
+                theme={theme}
+                t={t}
+                sse={sse}
+              />
+              <BookSidebar bookId={route.bookId} theme={theme} t={t} sse={sse} />
+              <BookSidebarToggle bookId={route.bookId} theme={theme} t={t} sse={sse} />
+            </div>
+>>>>>>> upstream/master
           )}
           {route.page === "book-settings" && (
             <div className="max-w-4xl mx-auto px-6 py-12 md:px-12 lg:py-16 fade-in">
